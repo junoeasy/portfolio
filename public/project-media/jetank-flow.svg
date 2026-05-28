@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#dcfce7"/>
+  <rect x="60" y="60" width="1160" height="600" rx="24" fill="#ffffff" stroke="#86efac" stroke-width="4"/>
+  <text x="100" y="180" font-size="48" font-family="sans-serif" fill="#166534">Jetank Process Flow</text>
+  <text x="100" y="250" font-size="30" font-family="sans-serif" fill="#334155">Add palletizing/de-palletizing demo capture here.</text>
+</svg>
