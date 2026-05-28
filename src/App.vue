@@ -344,12 +344,18 @@ export const ProjectDetailPage = {
           <h1 class="detail-title">{{ project.title }}</h1>
 
           <div v-if="project.id === 'autoparking-control'" class="detail-title-cta right">
-            <a href="https://junoeasy.duckdns.org/zerojuice" class="btn btn-cta-large">
+            <a href="https://junoeasy.site/zerojuice" class="btn btn-cta-large">
               주차 관제 시스템 바로가기
             </a>
             <p class="detail-admin-hint">
               Admin: <code class="inline-code">admin</code> / <code class="inline-code">admin</code>
             </p>
+          </div>
+
+          <div v-if="project.id === 'itda-performance'" class="detail-title-cta right">
+            <a href="https://junoeasy.site/itda" class="btn btn-cta-large">
+              ITDA 바로가기
+            </a>
           </div>
         </div>
 

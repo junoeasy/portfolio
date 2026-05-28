@@ -184,6 +184,55 @@ export const projects = [
       ],
     },
   },
+  {
+    id: 'itda-performance',
+    title: 'ITDA 반도체 SoC Performance 설계 협업 툴',
+    tag: 'SSAFY 자율 프로젝트',
+    year: '2026',
+    summary:
+      '반도체 SoC 성능 설계를 위한 **IP Spec 관리**, **Vue Flow 기반 시나리오 캔버스**, **BUS 대역폭 모델링**, **실시간 협업 기능**을 개발했습니다.',
+    detail: {
+      overview:
+        'ITDA는 반도체 SoC 시스템을 코드 없이 설계하고 검증하는 웹 기반 협업 도구입니다. 저는 Performance 도메인의 핵심 프론트엔드 개발을 맡아 IP Spec 테이블, 시나리오 기반 그래프 캔버스, Master/Slave/BUS 노드 편집, 대역폭·Latency 모델링, 저장 안정성, 협업 UX와 성능 최적화를 구현했습니다.',
+      role: [
+        '**Performance 도메인 핵심 FE 개발** 담당',
+        '**Vue Flow 기반 시나리오 캔버스**와 IP Master/Slave/BUS 노드, edge 연결 규칙 구현',
+        '**IP Spec 테이블-네비게이션 트리-시나리오 라우팅** 연동 및 drag-and-drop 설계 흐름 구현',
+        '**BUS 내부 connection BW 설정**, overflow 감지, BW/Latency 라벨 편집, handle 편집 UX 개발',
+        '다중 선택, 정렬/분배, 스냅 가이드, 미니맵 이동, viewport 복원, **Ctrl+S 저장**, dirty guard 구현',
+        '**undo/redo**, 노드 복사/붙여넣기, 전체 선택, 대량 삭제, 내부 연결 복제 등 캔버스 생산성 기능 구현',
+        '**JWT 인증 기반 프로젝트 접근 제어**와 Performance 협업 WebSocket 인증/lock 흐름 안정화',
+        'MongoDB 기반 프로젝트/노드 ID 예약 로직의 병목과 경쟁 조건 개선 일부 참여',
+      ],
+      result: [
+        '작성자 기준 **343개 커밋**, merge 제외 **246개 커밋**으로 Performance 도메인 구현 주도',
+        '600개 수준의 노드 편집 시 발생하던 렉을 줄이기 위해 drag 중 reactive 업데이트와 불필요한 O(N) 객체 생성을 제거',
+        '대량 paste/delete 병목을 **bulk 처리**, **Vue 업데이트 배치**, **WeakMap 캐시**, **rAF chunking**으로 개선',
+        '협업 WS 삭제·이동 메시지를 **graph:tx 단위**로 묶고 lock acquire/release 흐름을 정리해 다중 사용자 편집 안정성 개선',
+        'node ID 예약 과정에서 snapshot 전체 로드를 제거하고 MongoDB **$max upsert** 방식으로 중복 ID 경쟁 조건 완화',
+        '저장 후 복귀 시 metrics 유실, undo 시 화면 밖 노드 미반영, Ctrl+C DataCloneError, JWT 로그아웃 라우팅 등 운영 이슈 수정',
+      ],
+      stack: [
+        'Vue',
+        'TypeScript',
+        'Vue Flow',
+        'Pinia',
+        'WebSocket',
+        'JWT',
+        'FastAPI',
+        'MongoDB',
+        'Docker',
+        'Nginx',
+      ],
+      media: [
+        {
+          type: 'image',
+          src: '/project-media/itda/homeimage.png',
+          caption: 'ITDA 서비스 홈 이미지',
+        },
+      ],
+    },
+  },
 
 ]
 
